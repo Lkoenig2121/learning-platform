@@ -7,6 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import ReactMarkdown from "react-markdown";
 import ReactPlayer from "react-player";
 import Quiz from "@/components/Quiz";
+import CodingProblem from "@/components/CodingProblem";
 
 // Split markdown content into pages by headings
 function splitContentIntoPages(content: string): string[] {
@@ -36,6 +37,103 @@ function splitContentIntoPages(content: string): string[] {
   return sections;
 }
 
+// Extract coding problems from markdown content
+function extractCodingProblems(content: string): Array<{
+  title: string;
+  description: string;
+  starterCode: string;
+  solution: string;
+  hints: string[];
+  pageIndex?: number; // Track which page this problem appears on
+}> {
+  const problems: Array<{
+    title: string;
+    description: string;
+    starterCode: string;
+    solution: string;
+    hints: string[];
+    pageIndex?: number;
+  }> = [];
+
+  // Look for practice problem sections - handle both regular and escaped backticks
+  // Try multiple patterns to catch the problem section
+  console.log('🔍 Searching for coding problems in content, length:', content.length);
+  console.log('🔍 Content contains "Practice Problem":', content.includes('Practice Problem'));
+  console.log('🔍 Content contains "🎯":', content.includes('🎯'));
+  
+  // Try multiple regex patterns
+  let problemRegex = /## 🎯 Practice Problem: (.+?)(?=\n##|$)/gs;
+  let match = problemRegex.exec(content);
+  
+  // If first pattern doesn't work, try without emoji
+  if (!match) {
+    problemRegex = /## Practice Problem: (.+?)(?=\n##|$)/gs;
+    match = problemRegex.exec(content);
+  }
+  
+  // If still no match, try with different spacing
+  if (!match) {
+    problemRegex = /##\s*🎯\s*Practice Problem:?\s*(.+?)(?=\n##|$)/gs;
+    match = problemRegex.exec(content);
+  }
+
+  while (match !== null) {
+    const problemSection = match[1];
+    console.log('🔍 Found problem section:', problemSection.substring(0, 200));
+    
+    // Extract title (first line after the emoji)
+    const titleMatch = problemSection.match(/^(.+?)(?:\n|$)/);
+    const title = titleMatch ? titleMatch[1].trim() : 'Practice Problem';
+
+    // Extract description (between "Problem:" and "Requirements:")
+    const descMatch = problemSection.match(/\*\*Problem:\*\*\s*(.+?)(?=\*\*Requirements:\*\*)/s);
+    const description = descMatch ? descMatch[1].trim() : '';
+
+    // Extract starter code - handle markdown code blocks (```) in the stored content
+    // The content might have escaped backticks (\`\`\`) in the database
+    let starterMatch = problemSection.match(/\*\*Starter Code:\*\*\s*(?:```|\\?`\\?`\\?`)(?:jsx|javascript|js|html|css|python)?\s*\n([\s\S]*?)(?:```|\\?`\\?`\\?`)/);
+    if (!starterMatch) {
+      // Try without language specifier
+      starterMatch = problemSection.match(/\*\*Starter Code:\*\*\s*(?:```|\\?`\\?`\\?`)\s*\n([\s\S]*?)(?:```|\\?`\\?`\\?`)/);
+    }
+    const starterCode = starterMatch ? starterMatch[1].trim().replace(/\\`/g, '`').replace(/^```[a-z]*\n/, '').replace(/\n```$/, '') : '';
+
+    // Extract solution - handle markdown code blocks
+    let solutionMatch = problemSection.match(/\*\*Solution:\*\*\s*(?:```|\\?`\\?`\\?`)(?:jsx|javascript|js|html|css|python)?\s*\n([\s\S]*?)(?:```|\\?`\\?`\\?`)/);
+    if (!solutionMatch) {
+      solutionMatch = problemSection.match(/\*\*Solution:\*\*\s*(?:```|\\?`\\?`\\?`)\s*\n([\s\S]*?)(?:```|\\?`\\?`\\?`)/);
+    }
+    const solution = solutionMatch ? solutionMatch[1].trim().replace(/\\`/g, '`').replace(/^```[a-z]*\n/, '').replace(/\n```$/, '') : '';
+
+    // Extract hints - improved parsing
+    const hintsMatch = problemSection.match(/\*\*Hints:\*\*\s*([\s\S]*?)(?=\*\*Solution:\*\*)/);
+    const hintsText = hintsMatch ? hintsMatch[1] : '';
+    const hints = hintsText
+      .split(/\n\s*\d+\.\s*/)
+      .map(h => h.trim())
+      .filter(h => h.length > 0 && !h.match(/^\*\*Hints:\*\*$/));
+
+    console.log('✅ Extracted problem:', { title, hasDescription: !!description, hasStarterCode: !!starterCode, hasSolution: !!solution, hintsCount: hints.length });
+
+    if (title && description) {
+      problems.push({
+        title,
+        description,
+        starterCode,
+        solution,
+        hints
+      });
+    }
+    
+    // Try to find next match
+    match = problemRegex.exec(content);
+  }
+  
+  console.log('🔍 Total problems extracted:', problems.length);
+
+  return problems;
+}
+
 export default function LessonPage() {
   const params = useParams();
   const router = useRouter();
@@ -47,6 +145,13 @@ export default function LessonPage() {
   const [currentPage, setCurrentPage] = useState(0);
   const [contentPages, setContentPages] = useState<string[]>([]);
   const [redirecting, setRedirecting] = useState(false);
+  const [codingProblems, setCodingProblems] = useState<Array<{
+    title: string;
+    description: string;
+    starterCode: string;
+    solution: string;
+    hints: string[];
+  }>>([]);
 
   useEffect(() => {
     if (params.id) {
@@ -92,6 +197,42 @@ export default function LessonPage() {
         const pages = splitContentIntoPages(lessonData.content);
         setContentPages(pages);
         setCurrentPage(0);
+        
+        // Extract coding problems and determine which page they're on
+        const problems = extractCodingProblems(lessonData.content);
+        console.log('📝 Extracted coding problems:', problems);
+        console.log('📝 Number of problems:', problems.length);
+        console.log('📝 Total pages:', pages.length);
+        
+        const problemsWithPageIndex = problems.map(problem => {
+          // Find which page contains this problem's title or the practice problem marker
+          let pageIndex = -1;
+          
+          // Try to find the page that contains the problem
+          for (let i = 0; i < pages.length; i++) {
+            if (pages[i].includes(problem.title) || 
+                pages[i].includes('🎯 Practice Problem') ||
+                pages[i].includes('Practice Problem')) {
+              pageIndex = i;
+              break;
+            }
+          }
+          
+          // If not found, default to last page (ensure it's within bounds)
+          if (pageIndex === -1 || pageIndex >= pages.length) {
+            pageIndex = pages.length > 0 ? Math.max(0, pages.length - 1) : 0;
+          }
+          
+          // Ensure pageIndex is always within valid bounds
+          pageIndex = Math.max(0, Math.min(pageIndex, pages.length - 1));
+          
+          console.log(`📝 Problem "${problem.title}" assigned to page ${pageIndex} (total pages: ${pages.length}, valid range: 0-${pages.length - 1})`);
+          return {
+            ...problem,
+            pageIndex: pageIndex
+          };
+        });
+        setCodingProblems(problemsWithPageIndex);
       }
       setLoading(false);
     } catch (err: any) {
@@ -399,6 +540,53 @@ export default function LessonPage() {
               </ReactMarkdown>
             )}
           </div>
+
+          {/* Coding Problems - Always show on last page, or on page where they appear */}
+          {codingProblems.length > 0 && (
+            <div className="mt-8 space-y-6">
+              {codingProblems.map((problem, index) => {
+                const isLastPage = currentPage === contentPages.length - 1;
+                const lastPageIndex = contentPages.length > 0 ? contentPages.length - 1 : 0;
+                
+                // Show problem if:
+                // 1. We're on the last page (always show coding problems on last page)
+                // 2. OR pageIndex matches current page (with bounds checking)
+                // 3. OR current page content includes problem markers
+                const validPageIndex = problem.pageIndex !== undefined && 
+                                     problem.pageIndex >= 0 && 
+                                     problem.pageIndex < contentPages.length;
+                
+                const matchesPageIndex = validPageIndex && problem.pageIndex === currentPage;
+                const problemOnLastPage = validPageIndex && problem.pageIndex === lastPageIndex;
+                
+                const pageContainsProblem = contentPages[currentPage]?.includes(problem.title) ||
+                                          contentPages[currentPage]?.includes('🎯 Practice Problem') ||
+                                          contentPages[currentPage]?.includes('Practice Problem');
+                
+                // Always show on last page, or if it matches the current page
+                const shouldShow = isLastPage || matchesPageIndex || pageContainsProblem;
+                
+                console.log(`📝 Problem "${problem.title}" - shouldShow: ${shouldShow}, currentPage: ${currentPage}/${lastPageIndex}, pageIndex: ${problem.pageIndex}, isLastPage: ${isLastPage}, matchesPageIndex: ${matchesPageIndex}`);
+                
+                // Always show if we have a title and description
+                if (shouldShow && problem.title && problem.description) {
+                  return (
+                    <CodingProblem
+                      key={index}
+                      title={problem.title}
+                      description={problem.description}
+                      starterCode={problem.starterCode || '// Your code here'}
+                      solution={problem.solution}
+                      hints={problem.hints}
+                      language="jsx"
+                    />
+                  );
+                }
+                return null;
+              })}
+            </div>
+          )}
+          
 
           {/* Pagination Controls */}
           {contentPages.length > 1 && (
