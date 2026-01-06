@@ -3308,6 +3308,2814 @@ Try implementing this - it's the foundation of linear regression!`,
     }
   });
 
+  // Course 6: Node.js Backend Development
+  const nodejsCourse = await prisma.course.upsert({
+    where: { id: 'nodejs-backend' },
+    update: {},
+    create: {
+      id: 'nodejs-backend',
+      title: 'Node.js Backend Development',
+      description: 'Master server-side JavaScript with Node.js. Learn to build RESTful APIs, handle databases, and create scalable backend applications.',
+      thumbnail: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop',
+      instructorId: instructor.id
+    }
+  });
+
+  // Node.js Lesson 1: Introduction to Node.js
+  await prisma.lesson.upsert({
+    where: { id: 'nodejs-1' },
+    update: {
+      content: `# Introduction to Node.js
+
+![Node.js Logo](https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800&h=400&fit=crop)
+
+Node.js is a powerful JavaScript runtime built on Chrome's V8 JavaScript engine. It allows you to run JavaScript on the server side, opening up a world of possibilities for backend development.
+
+## What is Node.js?
+
+Node.js enables JavaScript to run outside of the browser, making it possible to build:
+- Web servers
+- API backends
+- Command-line tools
+- Real-time applications
+
+## Key Features
+
+### Asynchronous and Event-Driven
+
+Node.js uses an event-driven, non-blocking I/O model, which makes it lightweight and efficient. This means Node.js can handle many concurrent connections with a single server.
+
+\`\`\`javascript
+const fs = require('fs');
+
+// Asynchronous file reading
+fs.readFile('data.txt', 'utf8', (err, data) => {
+  if (err) {
+    console.error('Error:', err);
+    return;
+  }
+  console.log('File content:', data);
+});
+
+console.log('This runs first!');
+\`\`\`
+
+### NPM (Node Package Manager)
+
+NPM is the largest ecosystem of open-source libraries in the world. It comes bundled with Node.js and allows you to install and manage packages easily.
+
+\`\`\`bash
+npm install express
+npm install --save-dev nodemon
+\`\`\`
+
+## Your First Node.js Application
+
+Let's create a simple HTTP server:
+
+\`\`\`javascript
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello, Node.js!');
+});
+
+server.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+\`\`\`
+
+This creates a basic server that responds with "Hello, Node.js!" to all requests.
+
+## Why Node.js?
+
+- **Single Language**: Use JavaScript for both frontend and backend
+- **Fast**: Built on V8 engine, one of the fastest JavaScript engines
+- **Scalable**: Handles thousands of concurrent connections
+- **Rich Ecosystem**: Millions of packages available via NPM
+
+![Node.js Architecture](https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop)
+
+Node.js is perfect for building modern, scalable web applications!`,
+      order: 1,
+      duration: 30
+    },
+    create: {
+      id: 'nodejs-1',
+      courseId: 'nodejs-backend',
+      title: 'Introduction to Node.js',
+      description: 'Learn the fundamentals of Node.js and how to set up your first server application.',
+      content: `# Introduction to Node.js
+
+![Node.js Logo](https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800&h=400&fit=crop)
+
+Node.js is a powerful JavaScript runtime built on Chrome's V8 JavaScript engine. It allows you to run JavaScript on the server side, opening up a world of possibilities for backend development.
+
+## What is Node.js?
+
+Node.js enables JavaScript to run outside of the browser, making it possible to build:
+- Web servers
+- API backends
+- Command-line tools
+- Real-time applications
+
+## Key Features
+
+### Asynchronous and Event-Driven
+
+Node.js uses an event-driven, non-blocking I/O model, which makes it lightweight and efficient. This means Node.js can handle many concurrent connections with a single server.
+
+\`\`\`javascript
+const fs = require('fs');
+
+// Asynchronous file reading
+fs.readFile('data.txt', 'utf8', (err, data) => {
+  if (err) {
+    console.error('Error:', err);
+    return;
+  }
+  console.log('File content:', data);
+});
+
+console.log('This runs first!');
+\`\`\`
+
+### NPM (Node Package Manager)
+
+NPM is the largest ecosystem of open-source libraries in the world. It comes bundled with Node.js and allows you to install and manage packages easily.
+
+\`\`\`bash
+npm install express
+npm install --save-dev nodemon
+\`\`\`
+
+## Your First Node.js Application
+
+Let's create a simple HTTP server:
+
+\`\`\`javascript
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'text/plain' });
+  res.end('Hello, Node.js!');
+});
+
+server.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+\`\`\`
+
+This creates a basic server that responds with "Hello, Node.js!" to all requests.
+
+## Why Node.js?
+
+- **Single Language**: Use JavaScript for both frontend and backend
+- **Fast**: Built on V8 engine, one of the fastest JavaScript engines
+- **Scalable**: Handles thousands of concurrent connections
+- **Rich Ecosystem**: Millions of packages available via NPM
+
+![Node.js Architecture](https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=400&fit=crop)
+
+Node.js is perfect for building modern, scalable web applications!
+
+---
+
+## 🎯 Practice Problem: Create a Simple HTTP Server
+
+Now that you understand Node.js basics, let's build your first server!
+
+**Problem:** Create a Node.js HTTP server that responds with different messages based on the URL path.
+
+**Requirements:**
+- Use Node.js's built-in \`http\` module
+- Create a server that listens on port 3000
+- Handle the root path (\`/\`) to return "Welcome to Node.js!"
+- Handle \`/about\` path to return "About Page"
+- Handle all other paths to return "404 - Page Not Found"
+- Set appropriate status codes (200 for success, 404 for not found)
+
+**Starter Code:**
+\`\`\`javascript
+const http = require('http');
+
+// Your code here
+// 1. Create an HTTP server
+// 2. Handle different routes
+// 3. Set status codes and responses
+// 4. Listen on port 3000
+\`\`\`
+
+**Hints:**
+1. Use \`http.createServer()\` to create the server
+2. Check \`req.url\` to determine the path
+3. Use \`res.writeHead()\` to set status codes and headers
+4. Use \`res.end()\` to send the response
+
+**Solution:**
+\`\`\`javascript
+const http = require('http');
+
+const server = http.createServer((req, res) => {
+  if (req.url === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Welcome to Node.js!');
+  } else if (req.url === '/about') {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('About Page');
+  } else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('404 - Page Not Found');
+  }
+});
+
+server.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+\`\`\`
+
+Try building this server and test it with different URLs!`,
+      order: 1,
+      duration: 30
+    }
+  });
+
+  // Questions for nodejs-1
+  await prisma.question.upsert({
+    where: { id: 'nodejs-1-q1' },
+    update: {},
+    create: {
+      id: 'nodejs-1-q1',
+      lessonId: 'nodejs-1',
+      question: 'What is Node.js?',
+      options: JSON.stringify([
+        'A JavaScript framework for frontend development',
+        'A JavaScript runtime built on Chrome\'s V8 engine',
+        'A database management system',
+        'A CSS preprocessor'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Node.js is a JavaScript runtime that allows you to run JavaScript on the server side, built on Chrome\'s V8 JavaScript engine.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'nodejs-1-q2' },
+    update: {},
+    create: {
+      id: 'nodejs-1-q2',
+      lessonId: 'nodejs-1',
+      question: 'What does NPM stand for?',
+      options: JSON.stringify([
+        'Node Package Manager',
+        'Node Program Manager',
+        'Network Package Manager',
+        'Node Project Manager'
+      ]),
+      correctAnswer: 0,
+      explanation: 'NPM stands for Node Package Manager, which is the package manager that comes bundled with Node.js.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'nodejs-1-q3' },
+    update: {},
+    create: {
+      id: 'nodejs-1-q3',
+      lessonId: 'nodejs-1',
+      question: 'What is a key advantage of Node.js\'s event-driven architecture?',
+      options: JSON.stringify([
+        'It requires more memory',
+        'It can handle many concurrent connections efficiently',
+        'It only works with synchronous code',
+        'It requires a browser to run'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Node.js\'s event-driven, non-blocking I/O model allows it to handle thousands of concurrent connections efficiently with a single server.',
+      order: 3
+    }
+  });
+
+  // Node.js Lesson 2: Building REST APIs with Express
+  await prisma.lesson.upsert({
+    where: { id: 'nodejs-2' },
+    update: {
+      content: `# Building REST APIs with Express
+
+![Express.js](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+Express.js is a minimal and flexible Node.js web application framework that provides a robust set of features for building web and mobile applications.
+
+## What is Express?
+
+Express is the most popular Node.js web framework. It simplifies the process of writing server code by providing:
+- Routing
+- Middleware support
+- Template engines
+- Error handling
+
+## Setting Up Express
+
+First, install Express:
+
+\`\`\`bash
+npm init -y
+npm install express
+\`\`\`
+
+Then create a basic Express server:
+
+\`\`\`javascript
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Hello, Express!' });
+});
+
+app.listen(PORT, () => {
+  console.log(\`Server running on http://localhost:\${PORT}\`);
+});
+\`\`\`
+
+## REST API Routes
+
+REST (Representational State Transfer) is an architectural style for designing networked applications. Express makes it easy to create RESTful APIs:
+
+\`\`\`javascript
+// GET all items
+app.get('/api/items', (req, res) => {
+  res.json({ items: [] });
+});
+
+// GET a specific item
+app.get('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ id, name: 'Item Name' });
+});
+
+// POST create an item
+app.post('/api/items', (req, res) => {
+  res.json({ message: 'Item created', id: 1 });
+});
+
+// PUT update an item
+app.put('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ message: 'Item updated', id });
+});
+
+// DELETE an item
+app.delete('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ message: 'Item deleted', id });
+});
+\`\`\`
+
+## Middleware
+
+Middleware functions have access to the request object (req), response object (res), and the next middleware function:
+
+\`\`\`javascript
+// Middleware to parse JSON
+app.use(express.json());
+
+// Custom middleware
+app.use((req, res, next) => {
+  console.log(\`\${req.method} \${req.path}\`);
+  next();
+});
+\`\`\`
+
+Express makes building APIs simple and powerful!`,
+      order: 2,
+      duration: 45
+    },
+    create: {
+      id: 'nodejs-2',
+      courseId: 'nodejs-backend',
+      title: 'Building REST APIs with Express',
+      description: 'Learn to build RESTful APIs using Express.js framework.',
+      content: `# Building REST APIs with Express
+
+![Express.js](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+Express.js is a minimal and flexible Node.js web application framework that provides a robust set of features for building web and mobile applications.
+
+## What is Express?
+
+Express is the most popular Node.js web framework. It simplifies the process of writing server code by providing:
+- Routing
+- Middleware support
+- Template engines
+- Error handling
+
+## Setting Up Express
+
+First, install Express:
+
+\`\`\`bash
+npm init -y
+npm install express
+\`\`\`
+
+Then create a basic Express server:
+
+\`\`\`javascript
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Hello, Express!' });
+});
+
+app.listen(PORT, () => {
+  console.log(\`Server running on http://localhost:\${PORT}\`);
+});
+\`\`\`
+
+## REST API Routes
+
+REST (Representational State Transfer) is an architectural style for designing networked applications. Express makes it easy to create RESTful APIs:
+
+\`\`\`javascript
+// GET all items
+app.get('/api/items', (req, res) => {
+  res.json({ items: [] });
+});
+
+// GET a specific item
+app.get('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ id, name: 'Item Name' });
+});
+
+// POST create an item
+app.post('/api/items', (req, res) => {
+  res.json({ message: 'Item created', id: 1 });
+});
+
+// PUT update an item
+app.put('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ message: 'Item updated', id });
+});
+
+// DELETE an item
+app.delete('/api/items/:id', (req, res) => {
+  const { id } = req.params;
+  res.json({ message: 'Item deleted', id });
+});
+\`\`\`
+
+## Middleware
+
+Middleware functions have access to the request object (req), response object (res), and the next middleware function:
+
+\`\`\`javascript
+// Middleware to parse JSON
+app.use(express.json());
+
+// Custom middleware
+app.use((req, res, next) => {
+  console.log(\`\${req.method} \${req.path}\`);
+  next();
+});
+\`\`\`
+
+Express makes building APIs simple and powerful!
+
+---
+
+## 🎯 Practice Problem: Build a REST API for Tasks
+
+Now that you understand Express, let's build a complete REST API!
+
+**Problem:** Create an Express API for managing tasks with CRUD operations.
+
+**Requirements:**
+- Create an Express server
+- Use \`express.json()\` middleware to parse JSON
+- Implement GET \`/api/tasks\` to return all tasks
+- Implement POST \`/api/tasks\` to create a new task
+- Implement GET \`/api/tasks/:id\` to get a specific task
+- Store tasks in memory (array)
+- Each task should have: id, title, completed (boolean)
+
+**Starter Code:**
+\`\`\`javascript
+const express = require('express');
+const app = express();
+
+// Your code here
+// 1. Set up middleware
+// 2. Create in-memory storage
+// 3. Implement routes
+// 4. Start server
+\`\`\`
+
+**Hints:**
+1. Use \`app.use(express.json())\` for JSON parsing
+2. Create an array to store tasks
+3. Use \`req.body\` to access POST data
+4. Use \`req.params\` to access URL parameters
+5. Use \`app.get()\`, \`app.post()\` for routes
+
+**Solution:**
+\`\`\`javascript
+const express = require('express');
+const app = express();
+
+app.use(express.json());
+
+let tasks = [];
+let nextId = 1;
+
+// GET all tasks
+app.get('/api/tasks', (req, res) => {
+  res.json(tasks);
+});
+
+// GET a specific task
+app.get('/api/tasks/:id', (req, res) => {
+  const task = tasks.find(t => t.id === parseInt(req.params.id));
+  if (!task) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+  res.json(task);
+});
+
+// POST create a task
+app.post('/api/tasks', (req, res) => {
+  const { title } = req.body;
+  if (!title) {
+    return res.status(400).json({ error: 'Title is required' });
+  }
+  const task = {
+    id: nextId++,
+    title,
+    completed: false
+  };
+  tasks.push(task);
+  res.status(201).json(task);
+});
+
+app.listen(3000, () => {
+  console.log('Server running on http://localhost:3000');
+});
+\`\`\`
+
+Try building this API and test it with Postman or curl!`,
+      order: 2,
+      duration: 45
+    }
+  });
+
+  // Questions for nodejs-2
+  await prisma.question.upsert({
+    where: { id: 'nodejs-2-q1' },
+    update: {},
+    create: {
+      id: 'nodejs-2-q1',
+      lessonId: 'nodejs-2',
+      question: 'What is Express.js?',
+      options: JSON.stringify([
+        'A database management system',
+        'A Node.js web application framework',
+        'A frontend JavaScript library',
+        'A CSS framework'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Express.js is a minimal and flexible Node.js web application framework that simplifies building web and mobile applications.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'nodejs-2-q2' },
+    update: {},
+    create: {
+      id: 'nodejs-2-q2',
+      lessonId: 'nodejs-2',
+      question: 'What HTTP method is typically used to create a new resource in a REST API?',
+      options: JSON.stringify([
+        'GET',
+        'POST',
+        'PUT',
+        'DELETE'
+      ]),
+      correctAnswer: 1,
+      explanation: 'POST is the HTTP method used to create new resources in a REST API.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'nodejs-2-q3' },
+    update: {},
+    create: {
+      id: 'nodejs-2-q3',
+      lessonId: 'nodejs-2',
+      question: 'What is middleware in Express?',
+      options: JSON.stringify([
+        'A database query tool',
+        'Functions that have access to req, res, and next objects',
+        'A template engine',
+        'A testing framework'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Middleware functions in Express have access to the request object (req), response object (res), and the next middleware function in the application\'s request-response cycle.',
+      order: 3
+    }
+  });
+
+  // Course 7: TypeScript Fundamentals
+  const tsCourse = await prisma.course.upsert({
+    where: { id: 'typescript-fundamentals' },
+    update: {},
+    create: {
+      id: 'typescript-fundamentals',
+      title: 'TypeScript Fundamentals',
+      description: 'Learn TypeScript, a typed superset of JavaScript that compiles to plain JavaScript. Build more robust and maintainable applications.',
+      thumbnail: 'https://images.unsplash.com/photo-1516116216624-53e6971beab1?w=400&h=250&fit=crop',
+      instructorId: instructor.id
+    }
+  });
+
+  // TypeScript Lesson 1: Introduction to TypeScript
+  await prisma.lesson.upsert({
+    where: { id: 'ts-1' },
+    update: {
+      content: `# Introduction to TypeScript
+
+![TypeScript](https://images.unsplash.com/photo-1516116216624-53e6971beab1?w=800&h=400&fit=crop)
+
+TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. It adds static type definitions to JavaScript, making your code more robust and maintainable.
+
+## What is TypeScript?
+
+TypeScript extends JavaScript by adding:
+- **Static typing**: Catch errors at compile time
+- **Better IDE support**: Autocomplete and refactoring
+- **Modern JavaScript features**: ES6+ support
+- **Gradual adoption**: Use as much or as little as you want
+
+## Why TypeScript?
+
+### Type Safety
+
+TypeScript catches errors before your code runs:
+
+\`\`\`typescript
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+add(5, 10); // ✅ Works
+add(5, "10"); // ❌ Error: Argument of type 'string' is not assignable to parameter of type 'number'
+\`\`\`
+
+### Better Developer Experience
+
+IDEs can provide better autocomplete, navigation, and refactoring when they understand your types.
+
+## Basic Types
+
+TypeScript provides several basic types:
+
+\`\`\`typescript
+// Primitive types
+let name: string = "John";
+let age: number = 30;
+let isActive: boolean = true;
+
+// Arrays
+let numbers: number[] = [1, 2, 3];
+let names: Array<string> = ["Alice", "Bob"];
+
+// Objects
+let person: { name: string; age: number } = {
+  name: "John",
+  age: 30
+};
+
+// Functions
+function greet(name: string): string {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+## Type Inference
+
+TypeScript can often infer types automatically:
+
+\`\`\`typescript
+let message = "Hello"; // TypeScript infers: string
+let count = 42; // TypeScript infers: number
+\`\`\`
+
+TypeScript makes JavaScript development more reliable and enjoyable!`,
+      order: 1,
+      duration: 35
+    },
+    create: {
+      id: 'ts-1',
+      courseId: 'typescript-fundamentals',
+      title: 'Introduction to TypeScript',
+      description: 'Learn the basics of TypeScript and why it\'s valuable for JavaScript development.',
+      content: `# Introduction to TypeScript
+
+![TypeScript](https://images.unsplash.com/photo-1516116216624-53e6971beab1?w=800&h=400&fit=crop)
+
+TypeScript is a typed superset of JavaScript that compiles to plain JavaScript. It adds static type definitions to JavaScript, making your code more robust and maintainable.
+
+## What is TypeScript?
+
+TypeScript extends JavaScript by adding:
+- **Static typing**: Catch errors at compile time
+- **Better IDE support**: Autocomplete and refactoring
+- **Modern JavaScript features**: ES6+ support
+- **Gradual adoption**: Use as much or as little as you want
+
+## Why TypeScript?
+
+### Type Safety
+
+TypeScript catches errors before your code runs:
+
+\`\`\`typescript
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+add(5, 10); // ✅ Works
+add(5, "10"); // ❌ Error: Argument of type 'string' is not assignable to parameter of type 'number'
+\`\`\`
+
+### Better Developer Experience
+
+IDEs can provide better autocomplete, navigation, and refactoring when they understand your types.
+
+## Basic Types
+
+TypeScript provides several basic types:
+
+\`\`\`typescript
+// Primitive types
+let name: string = "John";
+let age: number = 30;
+let isActive: boolean = true;
+
+// Arrays
+let numbers: number[] = [1, 2, 3];
+let names: Array<string> = ["Alice", "Bob"];
+
+// Objects
+let person: { name: string; age: number } = {
+  name: "John",
+  age: 30
+};
+
+// Functions
+function greet(name: string): string {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+## Type Inference
+
+TypeScript can often infer types automatically:
+
+\`\`\`typescript
+let message = "Hello"; // TypeScript infers: string
+let count = 42; // TypeScript infers: number
+\`\`\`
+
+TypeScript makes JavaScript development more reliable and enjoyable!
+
+---
+
+## 🎯 Practice Problem: Type-Safe Calculator
+
+Now that you understand TypeScript basics, let's build a type-safe calculator!
+
+**Problem:** Create a TypeScript calculator function with proper type annotations.
+
+**Requirements:**
+- Create a function \`calculate\` that takes two numbers and an operation
+- The operation should be: '+', '-', '*', or '/'
+- Use TypeScript types for all parameters and return value
+- Handle division by zero
+- Return the result or an error message
+
+**Starter Code:**
+\`\`\`typescript
+// Your code here
+// 1. Define the function signature with types
+// 2. Implement the calculation logic
+// 3. Handle edge cases
+\`\`\`
+
+**Hints:**
+1. Use \`type\` or string literals for the operation parameter
+2. Use \`: number\` for numeric parameters
+3. Use \`: string | number\` for return type if returning errors
+4. Check for division by zero
+
+**Solution:**
+\`\`\`typescript
+type Operation = '+' | '-' | '*' | '/';
+
+function calculate(a: number, b: number, operation: Operation): number | string {
+  switch (operation) {
+    case '+':
+      return a + b;
+    case '-':
+      return a - b;
+    case '*':
+      return a * b;
+    case '/':
+      if (b === 0) {
+        return 'Error: Division by zero';
+      }
+      return a / b;
+    default:
+      return 'Error: Invalid operation';
+  }
+}
+
+// Usage
+console.log(calculate(10, 5, '+')); // 15
+console.log(calculate(10, 0, '/')); // Error: Division by zero
+\`\`\`
+
+Try building this calculator with full type safety!`,
+      order: 1,
+      duration: 35
+    }
+  });
+
+  // Questions for ts-1
+  await prisma.question.upsert({
+    where: { id: 'ts-1-q1' },
+    update: {},
+    create: {
+      id: 'ts-1-q1',
+      lessonId: 'ts-1',
+      question: 'What is TypeScript?',
+      options: JSON.stringify([
+        'A database management system',
+        'A typed superset of JavaScript',
+        'A CSS preprocessor',
+        'A testing framework'
+      ]),
+      correctAnswer: 1,
+      explanation: 'TypeScript is a typed superset of JavaScript that compiles to plain JavaScript, adding static type definitions.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'ts-1-q2' },
+    update: {},
+    create: {
+      id: 'ts-1-q2',
+      lessonId: 'ts-1',
+      question: 'What is the main advantage of TypeScript\'s static typing?',
+      options: JSON.stringify([
+        'It makes code run faster',
+        'It catches errors at compile time',
+        'It reduces file size',
+        'It improves browser compatibility'
+      ]),
+      correctAnswer: 1,
+      explanation: 'TypeScript\'s static typing catches errors at compile time, before your code runs, making it easier to find and fix bugs.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'ts-1-q3' },
+    update: {},
+    create: {
+      id: 'ts-1-q3',
+      lessonId: 'ts-1',
+      question: 'What is type inference in TypeScript?',
+      options: JSON.stringify([
+        'Manually declaring types for all variables',
+        'TypeScript automatically determining types based on values',
+        'Converting types at runtime',
+        'Removing types from JavaScript code'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Type inference is TypeScript\'s ability to automatically determine the type of a variable based on its initial value.',
+      order: 3
+    }
+  });
+
+  // TypeScript Lesson 2: Interfaces and Types
+  await prisma.lesson.upsert({
+    where: { id: 'ts-2' },
+    update: {
+      content: `# Interfaces and Types
+
+![TypeScript Interfaces](https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop)
+
+Interfaces and types are powerful features in TypeScript that allow you to define the shape of objects and create reusable type definitions.
+
+## Interfaces
+
+Interfaces define the structure of an object:
+
+\`\`\`typescript
+interface User {
+  name: string;
+  age: number;
+  email: string;
+}
+
+const user: User = {
+  name: "John",
+  age: 30,
+  email: "john@example.com"
+};
+\`\`\`
+
+## Optional Properties
+
+You can make properties optional with \`?\`:
+
+\`\`\`typescript
+interface User {
+  name: string;
+  age?: number; // Optional
+  email: string;
+}
+\`\`\`
+
+## Type Aliases
+
+Type aliases create a name for a type:
+
+\`\`\`typescript
+type ID = string | number;
+type Status = "active" | "inactive" | "pending";
+
+interface User {
+  id: ID;
+  status: Status;
+}
+\`\`\`
+
+## Extending Interfaces
+
+Interfaces can extend other interfaces:
+
+\`\`\`typescript
+interface Animal {
+  name: string;
+}
+
+interface Dog extends Animal {
+  breed: string;
+  bark(): void;
+}
+\`\`\`
+
+Interfaces and types make your code more maintainable and self-documenting!`,
+      order: 2,
+      duration: 40
+    },
+    create: {
+      id: 'ts-2',
+      courseId: 'typescript-fundamentals',
+      title: 'Interfaces and Types',
+      description: 'Learn to define and use interfaces and type aliases in TypeScript.',
+      content: `# Interfaces and Types
+
+![TypeScript Interfaces](https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop)
+
+Interfaces and types are powerful features in TypeScript that allow you to define the shape of objects and create reusable type definitions.
+
+## Interfaces
+
+Interfaces define the structure of an object:
+
+\`\`\`typescript
+interface User {
+  name: string;
+  age: number;
+  email: string;
+}
+
+const user: User = {
+  name: "John",
+  age: 30,
+  email: "john@example.com"
+};
+\`\`\`
+
+## Optional Properties
+
+You can make properties optional with \`?\`:
+
+\`\`\`typescript
+interface User {
+  name: string;
+  age?: number; // Optional
+  email: string;
+}
+\`\`\`
+
+## Type Aliases
+
+Type aliases create a name for a type:
+
+\`\`\`typescript
+type ID = string | number;
+type Status = "active" | "inactive" | "pending";
+
+interface User {
+  id: ID;
+  status: Status;
+}
+\`\`\`
+
+## Extending Interfaces
+
+Interfaces can extend other interfaces:
+
+\`\`\`typescript
+interface Animal {
+  name: string;
+}
+
+interface Dog extends Animal {
+  breed: string;
+  bark(): void;
+}
+\`\`\`
+
+Interfaces and types make your code more maintainable and self-documenting!
+
+---
+
+## 🎯 Practice Problem: Type-Safe User Management
+
+Now that you understand interfaces and types, let's build a type-safe user management system!
+
+**Problem:** Create a TypeScript system for managing users with interfaces and type safety.
+
+**Requirements:**
+- Define a \`User\` interface with: id (string), name (string), email (string), age (number, optional)
+- Create a \`UserStatus\` type with values: 'active' | 'inactive' | 'pending'
+- Create a function \`createUser\` that takes user data and returns a User
+- Create a function \`getUserStatus\` that returns the user's status
+- Ensure all types are properly defined
+
+**Starter Code:**
+\`\`\`typescript
+// Your code here
+// 1. Define User interface
+// 2. Define UserStatus type
+// 3. Implement createUser function
+// 4. Implement getUserStatus function
+\`\`\`
+
+**Hints:**
+1. Use \`interface\` for User structure
+2. Use \`type\` with union types for UserStatus
+3. Make age optional with \`?\`
+4. Add return type annotations to functions
+
+**Solution:**
+\`\`\`typescript
+type UserStatus = 'active' | 'inactive' | 'pending';
+
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  age?: number;
+  status: UserStatus;
+}
+
+function createUser(
+  id: string,
+  name: string,
+  email: string,
+  age?: number
+): User {
+  return {
+    id,
+    name,
+    email,
+    age,
+    status: 'pending'
+  };
+}
+
+function getUserStatus(user: User): UserStatus {
+  return user.status;
+}
+
+// Usage
+const user = createUser('1', 'John Doe', 'john@example.com', 30);
+console.log(getUserStatus(user)); // 'pending'
+\`\`\`
+
+Try building this system with full type safety!`,
+      order: 2,
+      duration: 40
+    }
+  });
+
+  // Questions for ts-2
+  await prisma.question.upsert({
+    where: { id: 'ts-2-q1' },
+    update: {},
+    create: {
+      id: 'ts-2-q1',
+      lessonId: 'ts-2',
+      question: 'What is an interface in TypeScript?',
+      options: JSON.stringify([
+        'A function that processes data',
+        'A way to define the structure of an object',
+        'A database table',
+        'A CSS class'
+      ]),
+      correctAnswer: 1,
+      explanation: 'An interface in TypeScript defines the structure or shape of an object, specifying what properties it should have and their types.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'ts-2-q2' },
+    update: {},
+    create: {
+      id: 'ts-2-q2',
+      lessonId: 'ts-2',
+      question: 'How do you make a property optional in a TypeScript interface?',
+      options: JSON.stringify([
+        'Use the optional keyword',
+        'Add a ? after the property name',
+        'Use the null type',
+        'Wrap it in parentheses'
+      ]),
+      correctAnswer: 1,
+      explanation: 'You make a property optional in a TypeScript interface by adding a question mark (?) after the property name.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'ts-2-q3' },
+    update: {},
+    create: {
+      id: 'ts-2-q3',
+      lessonId: 'ts-2',
+      question: 'What is the difference between an interface and a type alias?',
+      options: JSON.stringify([
+        'There is no difference',
+        'Interfaces can be extended, types cannot',
+        'Types can represent unions and intersections, interfaces cannot',
+        'Both B and C are correct'
+      ]),
+      correctAnswer: 3,
+      explanation: 'Both statements are correct: interfaces can be extended and merged, while type aliases can represent unions, intersections, and other complex types.',
+      order: 3
+    }
+  });
+
+  // Course 8: SQL & Database Design
+  const sqlCourse = await prisma.course.upsert({
+    where: { id: 'sql-database' },
+    update: {},
+    create: {
+      id: 'sql-database',
+      title: 'SQL & Database Design',
+      description: 'Master SQL and learn to design efficient databases. Understand relationships, queries, and database optimization.',
+      thumbnail: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=250&fit=crop',
+      instructorId: instructor.id
+    }
+  });
+
+  // SQL Lesson 1: Introduction to SQL
+  await prisma.lesson.upsert({
+    where: { id: 'sql-1' },
+    update: {
+      content: `# Introduction to SQL
+
+![SQL Database](https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=400&fit=crop)
+
+SQL (Structured Query Language) is the standard language for managing and manipulating relational databases.
+
+## What is SQL?
+
+SQL allows you to:
+- **Query data**: Retrieve information from databases
+- **Insert data**: Add new records
+- **Update data**: Modify existing records
+- **Delete data**: Remove records
+- **Create and modify tables**: Define database structure
+
+## Basic SELECT Query
+
+The SELECT statement retrieves data from a table:
+
+\`\`\`sql
+SELECT * FROM users;
+\`\`\`
+
+Select specific columns:
+
+\`\`\`sql
+SELECT name, email FROM users;
+\`\`\`
+
+## WHERE Clause
+
+Filter results with WHERE:
+
+\`\`\`sql
+SELECT * FROM users WHERE age > 18;
+SELECT * FROM users WHERE name = 'John';
+\`\`\`
+
+## INSERT Statement
+
+Add new records:
+
+\`\`\`sql
+INSERT INTO users (name, email, age)
+VALUES ('Alice', 'alice@example.com', 25);
+\`\`\`
+
+## UPDATE Statement
+
+Modify existing records:
+
+\`\`\`sql
+UPDATE users
+SET age = 26
+WHERE name = 'Alice';
+\`\`\`
+
+## DELETE Statement
+
+Remove records:
+
+\`\`\`sql
+DELETE FROM users WHERE age < 18;
+\`\`\`
+
+SQL is essential for working with databases!`,
+      order: 1,
+      duration: 40
+    },
+    create: {
+      id: 'sql-1',
+      courseId: 'sql-database',
+      title: 'Introduction to SQL',
+      description: 'Learn the fundamentals of SQL and basic database operations.',
+      content: `# Introduction to SQL
+
+![SQL Database](https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=800&h=400&fit=crop)
+
+SQL (Structured Query Language) is the standard language for managing and manipulating relational databases.
+
+## What is SQL?
+
+SQL allows you to:
+- **Query data**: Retrieve information from databases
+- **Insert data**: Add new records
+- **Update data**: Modify existing records
+- **Delete data**: Remove records
+- **Create and modify tables**: Define database structure
+
+## Basic SELECT Query
+
+The SELECT statement retrieves data from a table:
+
+\`\`\`sql
+SELECT * FROM users;
+\`\`\`
+
+Select specific columns:
+
+\`\`\`sql
+SELECT name, email FROM users;
+\`\`\`
+
+## WHERE Clause
+
+Filter results with WHERE:
+
+\`\`\`sql
+SELECT * FROM users WHERE age > 18;
+SELECT * FROM users WHERE name = 'John';
+\`\`\`
+
+## INSERT Statement
+
+Add new records:
+
+\`\`\`sql
+INSERT INTO users (name, email, age)
+VALUES ('Alice', 'alice@example.com', 25);
+\`\`\`
+
+## UPDATE Statement
+
+Modify existing records:
+
+\`\`\`sql
+UPDATE users
+SET age = 26
+WHERE name = 'Alice';
+\`\`\`
+
+## DELETE Statement
+
+Remove records:
+
+\`\`\`sql
+DELETE FROM users WHERE age < 18;
+\`\`\`
+
+SQL is essential for working with databases!
+
+---
+
+## 🎯 Practice Problem: Build a Library Database
+
+Now that you understand SQL basics, let's create a complete database schema!
+
+**Problem:** Design and create a database for a library management system.
+
+**Requirements:**
+- Create a \`books\` table with: id, title, author, isbn, published_year
+- Create an \`authors\` table with: id, name, birth_year
+- Create a \`borrowers\` table with: id, name, email, phone
+- Create a \`loans\` table to track book loans with: id, book_id, borrower_id, loan_date, return_date
+- Insert sample data for each table
+- Write queries to find all books by a specific author
+- Write a query to find all books currently on loan
+
+**Starter Code:**
+\`\`\`sql
+-- Your code here
+-- 1. Create tables
+-- 2. Insert sample data
+-- 3. Write queries
+\`\`\`
+
+**Hints:**
+1. Use \`PRIMARY KEY\` for id columns
+2. Use \`FOREIGN KEY\` for relationships
+3. Use \`INSERT INTO\` to add data
+4. Use \`JOIN\` to combine tables in queries
+
+**Solution:**
+\`\`\`sql
+-- Create tables
+CREATE TABLE authors (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  birth_year INT
+);
+
+CREATE TABLE books (
+  id INT PRIMARY KEY,
+  title VARCHAR(200),
+  author_id INT,
+  isbn VARCHAR(20),
+  published_year INT,
+  FOREIGN KEY (author_id) REFERENCES authors(id)
+);
+
+CREATE TABLE borrowers (
+  id INT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100),
+  phone VARCHAR(20)
+);
+
+CREATE TABLE loans (
+  id INT PRIMARY KEY,
+  book_id INT,
+  borrower_id INT,
+  loan_date DATE,
+  return_date DATE,
+  FOREIGN KEY (book_id) REFERENCES books(id),
+  FOREIGN KEY (borrower_id) REFERENCES borrowers(id)
+);
+
+-- Insert sample data
+INSERT INTO authors VALUES (1, 'Jane Austen', 1775);
+INSERT INTO books VALUES (1, 'Pride and Prejudice', 1, '978-0141439518', 1813);
+
+-- Query: Find all books by an author
+SELECT b.title, a.name
+FROM books b
+JOIN authors a ON b.author_id = a.id
+WHERE a.name = 'Jane Austen';
+
+-- Query: Find books currently on loan
+SELECT b.title, br.name, l.loan_date
+FROM loans l
+JOIN books b ON l.book_id = b.id
+JOIN borrowers br ON l.borrower_id = br.id
+WHERE l.return_date IS NULL;
+\`\`\`
+
+Try building this database and writing your own queries!`,
+      order: 1,
+      duration: 40
+    }
+  });
+
+  // Questions for sql-1
+  await prisma.question.upsert({
+    where: { id: 'sql-1-q1' },
+    update: {},
+    create: {
+      id: 'sql-1-q1',
+      lessonId: 'sql-1',
+      question: 'What does SQL stand for?',
+      options: JSON.stringify([
+        'Simple Query Language',
+        'Structured Query Language',
+        'Standard Query Language',
+        'System Query Language'
+      ]),
+      correctAnswer: 1,
+      explanation: 'SQL stands for Structured Query Language, the standard language for managing relational databases.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'sql-1-q2' },
+    update: {},
+    create: {
+      id: 'sql-1-q2',
+      lessonId: 'sql-1',
+      question: 'Which SQL statement is used to retrieve data from a database?',
+      options: JSON.stringify([
+        'GET',
+        'SELECT',
+        'FETCH',
+        'RETRIEVE'
+      ]),
+      correctAnswer: 1,
+      explanation: 'The SELECT statement is used to retrieve data from a database table.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'sql-1-q3' },
+    update: {},
+    create: {
+      id: 'sql-1-q3',
+      lessonId: 'sql-1',
+      question: 'What is the purpose of the WHERE clause in SQL?',
+      options: JSON.stringify([
+        'To sort results',
+        'To filter results based on conditions',
+        'To group results',
+        'To join tables'
+      ]),
+      correctAnswer: 1,
+      explanation: 'The WHERE clause is used to filter results based on specified conditions.',
+      order: 3
+    }
+  });
+
+  // SQL Lesson 2: JOINs and Relationships
+  await prisma.lesson.upsert({
+    where: { id: 'sql-2' },
+    update: {
+      content: `# JOINs and Relationships
+
+![Database Relationships](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+JOINs allow you to combine rows from two or more tables based on a related column between them.
+
+## Types of JOINs
+
+### INNER JOIN
+
+Returns only matching rows from both tables:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+INNER JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+### LEFT JOIN
+
+Returns all rows from the left table and matching rows from the right:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+### RIGHT JOIN
+
+Returns all rows from the right table and matching rows from the left:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+RIGHT JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+## Relationships
+
+### One-to-Many
+
+One user can have many orders:
+
+\`\`\`sql
+-- Users table
+CREATE TABLE users (
+  id INT PRIMARY KEY,
+  name VARCHAR(100)
+);
+
+-- Orders table
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  user_id INT,
+  total DECIMAL(10,2),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+\`\`\`
+
+JOINs are essential for working with relational data!`,
+      order: 2,
+      duration: 45
+    },
+    create: {
+      id: 'sql-2',
+      courseId: 'sql-database',
+      title: 'JOINs and Relationships',
+      description: 'Learn to use JOINs to combine data from multiple tables and understand database relationships.',
+      content: `# JOINs and Relationships
+
+![Database Relationships](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+JOINs allow you to combine rows from two or more tables based on a related column between them.
+
+## Types of JOINs
+
+### INNER JOIN
+
+Returns only matching rows from both tables:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+INNER JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+### LEFT JOIN
+
+Returns all rows from the left table and matching rows from the right:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+LEFT JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+### RIGHT JOIN
+
+Returns all rows from the right table and matching rows from the left:
+
+\`\`\`sql
+SELECT users.name, orders.total
+FROM users
+RIGHT JOIN orders ON users.id = orders.user_id;
+\`\`\`
+
+## Relationships
+
+### One-to-Many
+
+One user can have many orders:
+
+\`\`\`sql
+-- Users table
+CREATE TABLE users (
+  id INT PRIMARY KEY,
+  name VARCHAR(100)
+);
+
+-- Orders table
+CREATE TABLE orders (
+  id INT PRIMARY KEY,
+  user_id INT,
+  total DECIMAL(10,2),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+\`\`\`
+
+JOINs are essential for working with relational data!
+
+---
+
+## 🎯 Practice Problem: Complex JOIN Query
+
+Now that you understand JOINs, let's write complex queries!
+
+**Problem:** Write SQL queries using JOINs to analyze e-commerce data.
+
+**Requirements:**
+- You have \`customers\`, \`orders\`, and \`order_items\` tables
+- Write a query to find all customers who have placed orders
+- Write a query to find the total amount spent by each customer
+- Write a query to find customers who have never placed an order
+- Write a query to find the most popular product (by quantity sold)
+
+**Starter Code:**
+\`\`\`sql
+-- Your code here
+-- 1. Query customers with orders
+-- 2. Calculate total per customer
+-- 3. Find customers without orders
+-- 4. Find most popular product
+\`\`\`
+
+**Hints:**
+1. Use \`INNER JOIN\` for customers with orders
+2. Use \`LEFT JOIN\` to find customers without orders
+3. Use \`SUM()\` and \`GROUP BY\` for aggregations
+4. Use \`ORDER BY\` and \`LIMIT\` for most popular
+
+**Solution:**
+\`\`\`sql
+-- Customers who have placed orders
+SELECT DISTINCT c.name, c.email
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id;
+
+-- Total amount per customer
+SELECT c.name, SUM(oi.quantity * oi.price) as total_spent
+FROM customers c
+JOIN orders o ON c.id = o.customer_id
+JOIN order_items oi ON o.id = oi.order_id
+GROUP BY c.id, c.name;
+
+-- Customers who never placed an order
+SELECT c.name, c.email
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.id IS NULL;
+
+-- Most popular product
+SELECT p.name, SUM(oi.quantity) as total_sold
+FROM products p
+JOIN order_items oi ON p.id = oi.product_id
+GROUP BY p.id, p.name
+ORDER BY total_sold DESC
+LIMIT 1;
+\`\`\`
+
+Try writing these queries and experiment with different JOIN types!`,
+      order: 2,
+      duration: 45
+    }
+  });
+
+  // Questions for sql-2
+  await prisma.question.upsert({
+    where: { id: 'sql-2-q1' },
+    update: {},
+    create: {
+      id: 'sql-2-q1',
+      lessonId: 'sql-2',
+      question: 'What does an INNER JOIN return?',
+      options: JSON.stringify([
+        'All rows from both tables',
+        'Only matching rows from both tables',
+        'All rows from the left table',
+        'All rows from the right table'
+      ]),
+      correctAnswer: 1,
+      explanation: 'INNER JOIN returns only the rows that have matching values in both tables.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'sql-2-q2' },
+    update: {},
+    create: {
+      id: 'sql-2-q2',
+      lessonId: 'sql-2',
+      question: 'What is a FOREIGN KEY used for?',
+      options: JSON.stringify([
+        'To create a primary key',
+        'To establish a relationship between tables',
+        'To index a column',
+        'To encrypt data'
+      ]),
+      correctAnswer: 1,
+      explanation: 'A FOREIGN KEY is used to establish a relationship between two tables by referencing the primary key of another table.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'sql-2-q3' },
+    update: {},
+    create: {
+      id: 'sql-2-q3',
+      lessonId: 'sql-2',
+      question: 'What does a LEFT JOIN return?',
+      options: JSON.stringify([
+        'Only matching rows',
+        'All rows from the left table and matching rows from the right',
+        'All rows from both tables',
+        'Only rows from the left table'
+      ]),
+      correctAnswer: 1,
+      explanation: 'LEFT JOIN returns all rows from the left table and the matching rows from the right table.',
+      order: 3
+    }
+  });
+
+  // Course 9: Git & Version Control
+  const gitCourse = await prisma.course.upsert({
+    where: { id: 'git-version-control' },
+    update: {},
+    create: {
+      id: 'git-version-control',
+      title: 'Git & Version Control',
+      description: 'Master Git and version control. Learn to track changes, collaborate with teams, and manage your codebase effectively.',
+      thumbnail: 'https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=250&fit=crop',
+      instructorId: instructor.id
+    }
+  });
+
+  // Git Lesson 1: Git Basics
+  await prisma.lesson.upsert({
+    where: { id: 'git-1' },
+    update: {
+      content: `# Git Basics
+
+![Git Version Control](https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=800&h=400&fit=crop)
+
+Git is a distributed version control system that tracks changes in your code and allows multiple developers to work on the same project.
+
+## What is Git?
+
+Git helps you:
+- **Track changes**: See what changed and when
+- **Collaborate**: Work with teams without conflicts
+- **Revert mistakes**: Go back to previous versions
+- **Branch**: Work on features independently
+
+## Basic Git Commands
+
+### Initialize a Repository
+
+\`\`\`bash
+git init
+\`\`\`
+
+### Check Status
+
+\`\`\`bash
+git status
+\`\`\`
+
+### Add Files
+
+\`\`\`bash
+git add filename.js
+git add .  # Add all files
+\`\`\`
+
+### Commit Changes
+
+\`\`\`bash
+git commit -m "Add new feature"
+\`\`\`
+
+### View History
+
+\`\`\`bash
+git log
+\`\`\`
+
+## Remote Repositories
+
+### Clone a Repository
+
+\`\`\`bash
+git clone https://github.com/user/repo.git
+\`\`\`
+
+### Push to Remote
+
+\`\`\`bash
+git push origin main
+\`\`\`
+
+### Pull from Remote
+
+\`\`\`bash
+git pull origin main
+\`\`\`
+
+Git is essential for modern software development!`,
+      order: 1,
+      duration: 35
+    },
+    create: {
+      id: 'git-1',
+      courseId: 'git-version-control',
+      title: 'Git Basics',
+      description: 'Learn the fundamentals of Git and basic version control operations.',
+      content: `# Git Basics
+
+![Git Version Control](https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=800&h=400&fit=crop)
+
+Git is a distributed version control system that tracks changes in your code and allows multiple developers to work on the same project.
+
+## What is Git?
+
+Git helps you:
+- **Track changes**: See what changed and when
+- **Collaborate**: Work with teams without conflicts
+- **Revert mistakes**: Go back to previous versions
+- **Branch**: Work on features independently
+
+## Basic Git Commands
+
+### Initialize a Repository
+
+\`\`\`bash
+git init
+\`\`\`
+
+### Check Status
+
+\`\`\`bash
+git status
+\`\`\`
+
+### Add Files
+
+\`\`\`bash
+git add filename.js
+git add .  # Add all files
+\`\`\`
+
+### Commit Changes
+
+\`\`\`bash
+git commit -m "Add new feature"
+\`\`\`
+
+### View History
+
+\`\`\`bash
+git log
+\`\`\`
+
+## Remote Repositories
+
+### Clone a Repository
+
+\`\`\`bash
+git clone https://github.com/user/repo.git
+\`\`\`
+
+### Push to Remote
+
+\`\`\`bash
+git push origin main
+\`\`\`
+
+### Pull from Remote
+
+\`\`\`bash
+git pull origin main
+\`\`\`
+
+Git is essential for modern software development!
+
+---
+
+## 🎯 Practice Problem: Git Workflow
+
+Now that you understand Git basics, let's practice a complete workflow!
+
+**Problem:** Complete a Git workflow for a new feature.
+
+**Requirements:**
+- Initialize a new Git repository
+- Create a new file \`feature.js\`
+- Add and commit the file
+- Create a new branch called \`feature/new-feature\`
+- Make changes to \`feature.js\` on the branch
+- Commit the changes
+- Switch back to main and merge the branch
+- Push to a remote repository (simulate with git log)
+
+**Starter Code:**
+\`\`\`bash
+# Your commands here
+# 1. Initialize repository
+# 2. Create and commit file
+# 3. Create and switch to branch
+# 4. Make changes and commit
+# 5. Merge branch
+\`\`\`
+
+**Hints:**
+1. Use \`git init\` to initialize
+2. Use \`git checkout -b\` to create and switch branches
+3. Use \`git merge\` to combine branches
+4. Use \`git log --oneline --graph\` to visualize history
+
+**Solution:**
+\`\`\`bash
+# Initialize repository
+git init
+
+# Create and commit initial file
+echo "console.log('Hello');" > feature.js
+git add feature.js
+git commit -m "Add initial feature file"
+
+# Create and switch to feature branch
+git checkout -b feature/new-feature
+
+# Make changes
+echo "console.log('New feature');" >> feature.js
+git add feature.js
+git commit -m "Add new feature functionality"
+
+# Switch back to main and merge
+git checkout main
+git merge feature/new-feature
+
+# View history
+git log --oneline --graph
+\`\`\`
+
+Try following this workflow step by step!`,
+      order: 1,
+      duration: 35
+    }
+  });
+
+  // Questions for git-1
+  await prisma.question.upsert({
+    where: { id: 'git-1-q1' },
+    update: {},
+    create: {
+      id: 'git-1-q1',
+      lessonId: 'git-1',
+      question: 'What is Git?',
+      options: JSON.stringify([
+        'A programming language',
+        'A distributed version control system',
+        'A database system',
+        'A web framework'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Git is a distributed version control system that tracks changes in code and enables collaboration.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'git-1-q2' },
+    update: {},
+    create: {
+      id: 'git-1-q2',
+      lessonId: 'git-1',
+      question: 'What command is used to initialize a new Git repository?',
+      options: JSON.stringify([
+        'git start',
+        'git init',
+        'git create',
+        'git new'
+      ]),
+      correctAnswer: 1,
+      explanation: 'The git init command initializes a new Git repository in the current directory.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'git-1-q3' },
+    update: {},
+    create: {
+      id: 'git-1-q3',
+      lessonId: 'git-1',
+      question: 'What does git commit do?',
+      options: JSON.stringify([
+        'Downloads changes from remote',
+        'Saves changes to the local repository',
+        'Uploads changes to remote',
+        'Creates a new branch'
+      ]),
+      correctAnswer: 1,
+      explanation: 'git commit saves your staged changes to the local repository with a descriptive message.',
+      order: 3
+    }
+  });
+
+  // Git Lesson 2: Branching and Merging
+  await prisma.lesson.upsert({
+    where: { id: 'git-2' },
+    update: {
+      content: `# Branching and Merging
+
+![Git Branches](https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop)
+
+Branches allow you to work on different features or versions of your code simultaneously without affecting the main codebase.
+
+## Creating Branches
+
+### Create and Switch to a New Branch
+
+\`\`\`bash
+git checkout -b feature/new-feature
+# Or with newer Git:
+git switch -c feature/new-feature
+\`\`\`
+
+### List Branches
+
+\`\`\`bash
+git branch
+\`\`\`
+
+### Switch Branches
+
+\`\`\`bash
+git checkout main
+# Or:
+git switch main
+\`\`\`
+
+## Merging Branches
+
+### Merge a Branch
+
+\`\`\`bash
+git checkout main
+git merge feature/new-feature
+\`\`\`
+
+### Delete a Branch
+
+\`\`\`bash
+git branch -d feature/new-feature
+\`\`\`
+
+## Resolving Conflicts
+
+When merging, conflicts may occur:
+
+\`\`\`bash
+# Git will mark conflicts in files
+# Edit files to resolve conflicts
+git add resolved-file.js
+git commit -m "Resolve merge conflict"
+\`\`\`
+
+Branching enables parallel development and feature isolation!`,
+      order: 2,
+      duration: 40
+    },
+    create: {
+      id: 'git-2',
+      courseId: 'git-version-control',
+      title: 'Branching and Merging',
+      description: 'Learn to create branches, merge changes, and resolve conflicts in Git.',
+      content: `# Branching and Merging
+
+![Git Branches](https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=400&fit=crop)
+
+Branches allow you to work on different features or versions of your code simultaneously without affecting the main codebase.
+
+## Creating Branches
+
+### Create and Switch to a New Branch
+
+\`\`\`bash
+git checkout -b feature/new-feature
+# Or with newer Git:
+git switch -c feature/new-feature
+\`\`\`
+
+### List Branches
+
+\`\`\`bash
+git branch
+\`\`\`
+
+### Switch Branches
+
+\`\`\`bash
+git checkout main
+# Or:
+git switch main
+\`\`\`
+
+## Merging Branches
+
+### Merge a Branch
+
+\`\`\`bash
+git checkout main
+git merge feature/new-feature
+\`\`\`
+
+### Delete a Branch
+
+\`\`\`bash
+git branch -d feature/new-feature
+\`\`\`
+
+## Resolving Conflicts
+
+When merging, conflicts may occur:
+
+\`\`\`bash
+# Git will mark conflicts in files
+# Edit files to resolve conflicts
+git add resolved-file.js
+git commit -m "Resolve merge conflict"
+\`\`\`
+
+Branching enables parallel development and feature isolation!
+
+---
+
+## 🎯 Practice Problem: Resolve Merge Conflicts
+
+Now that you understand branching, let's practice resolving conflicts!
+
+**Problem:** Create a merge conflict scenario and resolve it.
+
+**Requirements:**
+- Create a file \`config.js\` on the main branch
+- Create a feature branch and modify \`config.js\` differently
+- Merge the branch to create a conflict
+- Resolve the conflict by combining both changes
+- Complete the merge
+
+**Starter Code:**
+\`\`\`bash
+# Your commands here
+# 1. Create file on main
+# 2. Create branch and modify file
+# 3. Modify file differently on main
+# 4. Attempt merge (creates conflict)
+# 5. Resolve conflict
+# 6. Complete merge
+\`\`\`
+
+**Hints:**
+1. Use \`git checkout -b\` to create branches
+2. Conflicts are marked with \`<<<<<<<\`, \`=======\`, \`>>>>>>>\`
+3. Edit the file to resolve conflicts
+4. Use \`git add\` and \`git commit\` to complete merge
+
+**Solution:**
+\`\`\`bash
+# On main branch
+echo "const port = 3000;" > config.js
+git add config.js
+git commit -m "Add config file"
+
+# Create feature branch
+git checkout -b feature/config-update
+echo "const host = 'localhost';" >> config.js
+git add config.js
+git commit -m "Add host to config"
+
+# Switch to main and modify
+git checkout main
+echo "const env = 'development';" >> config.js
+git add config.js
+git commit -m "Add env to config"
+
+# Merge (creates conflict)
+git merge feature/config-update
+
+# Resolve conflict in config.js:
+# Remove conflict markers and keep both changes:
+# const port = 3000;
+# const host = 'localhost';
+# const env = 'development';
+
+git add config.js
+git commit -m "Resolve merge conflict"
+\`\`\`
+
+Try creating and resolving a merge conflict!`,
+      order: 2,
+      duration: 40
+    }
+  });
+
+  // Questions for git-2
+  await prisma.question.upsert({
+    where: { id: 'git-2-q1' },
+    update: {},
+    create: {
+      id: 'git-2-q1',
+      lessonId: 'git-2',
+      question: 'What is the purpose of Git branches?',
+      options: JSON.stringify([
+        'To store backup copies',
+        'To work on different features simultaneously',
+        'To delete files',
+        'To change the repository name'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Git branches allow you to work on different features or versions of your code simultaneously without affecting the main codebase.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'git-2-q2' },
+    update: {},
+    create: {
+      id: 'git-2-q2',
+      lessonId: 'git-2',
+      question: 'What command creates and switches to a new branch?',
+      options: JSON.stringify([
+        'git branch new-branch',
+        'git checkout -b new-branch',
+        'git create new-branch',
+        'git new branch new-branch'
+      ]),
+      correctAnswer: 1,
+      explanation: 'git checkout -b new-branch creates a new branch and switches to it in one command.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'git-2-q3' },
+    update: {},
+    create: {
+      id: 'git-2-q3',
+      lessonId: 'git-2',
+      question: 'What happens when you merge a branch?',
+      options: JSON.stringify([
+        'The branch is deleted',
+        'Changes from the branch are combined into the current branch',
+        'The branch is renamed',
+        'All files are deleted'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Merging a branch combines the changes from that branch into the current branch you are on.',
+      order: 3
+    }
+  });
+
+  // Course 10: Docker & DevOps
+  const dockerCourse = await prisma.course.upsert({
+    where: { id: 'docker-devops' },
+    update: {},
+    create: {
+      id: 'docker-devops',
+      title: 'Docker & DevOps',
+      description: 'Learn Docker containerization and DevOps practices. Deploy applications consistently across environments.',
+      thumbnail: 'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=400&h=250&fit=crop',
+      instructorId: instructor.id
+    }
+  });
+
+  // Docker Lesson 1: Introduction to Docker
+  await prisma.lesson.upsert({
+    where: { id: 'docker-1' },
+    update: {
+      content: `# Introduction to Docker
+
+![Docker Containers](https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&h=400&fit=crop)
+
+Docker is a platform for developing, shipping, and running applications using containerization technology.
+
+## What is Docker?
+
+Docker packages applications and their dependencies into containers, which are:
+- **Lightweight**: Share the OS kernel
+- **Portable**: Run anywhere Docker is installed
+- **Isolated**: Don't interfere with each other
+- **Consistent**: Same environment everywhere
+
+## Key Concepts
+
+### Images
+
+Images are read-only templates for creating containers:
+
+\`\`\`bash
+docker pull node:18
+\`\`\`
+
+### Containers
+
+Containers are running instances of images:
+
+\`\`\`bash
+docker run node:18 node --version
+\`\`\`
+
+## Dockerfile
+
+A Dockerfile defines how to build an image:
+
+\`\`\`dockerfile
+FROM node:18
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]
+\`\`\`
+
+## Building and Running
+
+\`\`\`bash
+# Build an image
+docker build -t my-app .
+
+# Run a container
+docker run -p 3000:3000 my-app
+\`\`\`
+
+Docker simplifies deployment and ensures consistency!`,
+      order: 1,
+      duration: 40
+    },
+    create: {
+      id: 'docker-1',
+      courseId: 'docker-devops',
+      title: 'Introduction to Docker',
+      description: 'Learn the fundamentals of Docker and containerization.',
+      content: `# Introduction to Docker
+
+![Docker Containers](https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?w=800&h=400&fit=crop)
+
+Docker is a platform for developing, shipping, and running applications using containerization technology.
+
+## What is Docker?
+
+Docker packages applications and their dependencies into containers, which are:
+- **Lightweight**: Share the OS kernel
+- **Portable**: Run anywhere Docker is installed
+- **Isolated**: Don't interfere with each other
+- **Consistent**: Same environment everywhere
+
+## Key Concepts
+
+### Images
+
+Images are read-only templates for creating containers:
+
+\`\`\`bash
+docker pull node:18
+\`\`\`
+
+### Containers
+
+Containers are running instances of images:
+
+\`\`\`bash
+docker run node:18 node --version
+\`\`\`
+
+## Dockerfile
+
+A Dockerfile defines how to build an image:
+
+\`\`\`dockerfile
+FROM node:18
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]
+\`\`\`
+
+## Building and Running
+
+\`\`\`bash
+# Build an image
+docker build -t my-app .
+
+# Run a container
+docker run -p 3000:3000 my-app
+\`\`\`
+
+Docker simplifies deployment and ensures consistency!
+
+---
+
+## 🎯 Practice Problem: Containerize a Node.js App
+
+Now that you understand Docker, let's containerize an application!
+
+**Problem:** Create a Dockerfile for a Node.js Express application.
+
+**Requirements:**
+- Create a Dockerfile that uses Node.js 18
+- Set working directory to /app
+- Copy package files and install dependencies
+- Copy application code
+- Expose port 3000
+- Set the command to start the server
+- Build and run the container
+
+**Starter Code:**
+\`\`\`dockerfile
+# Your Dockerfile here
+# 1. Choose base image
+# 2. Set working directory
+# 3. Copy and install dependencies
+# 4. Copy application
+# 5. Expose port
+# 6. Set command
+\`\`\`
+
+**Hints:**
+1. Use \`FROM node:18\` for base image
+2. Use \`WORKDIR\` to set directory
+3. Copy \`package*.json\` before code for better caching
+4. Use \`RUN npm install\` for dependencies
+5. Use \`EXPOSE\` for port
+6. Use \`CMD\` for startup command
+
+**Solution:**
+\`\`\`dockerfile
+FROM node:18
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Start application
+CMD ["node", "server.js"]
+\`\`\`
+
+**Build and run:**
+\`\`\`bash
+docker build -t my-node-app .
+docker run -p 3000:3000 my-node-app
+\`\`\`
+
+Try building and running your containerized application!`,
+      order: 1,
+      duration: 40
+    }
+  });
+
+  // Questions for docker-1
+  await prisma.question.upsert({
+    where: { id: 'docker-1-q1' },
+    update: {},
+    create: {
+      id: 'docker-1-q1',
+      lessonId: 'docker-1',
+      question: 'What is Docker?',
+      options: JSON.stringify([
+        'A programming language',
+        'A platform for containerization',
+        'A database system',
+        'A web server'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Docker is a platform for developing, shipping, and running applications using containerization technology.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'docker-1-q2' },
+    update: {},
+    create: {
+      id: 'docker-1-q2',
+      lessonId: 'docker-1',
+      question: 'What is the difference between a Docker image and a container?',
+      options: JSON.stringify([
+        'There is no difference',
+        'An image is a template, a container is a running instance',
+        'A container is a template, an image is a running instance',
+        'Images are for development, containers are for production'
+      ]),
+      correctAnswer: 1,
+      explanation: 'A Docker image is a read-only template used to create containers, while a container is a running instance of an image.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'docker-1-q3' },
+    update: {},
+    create: {
+      id: 'docker-1-q3',
+      lessonId: 'docker-1',
+      question: 'What is a Dockerfile?',
+      options: JSON.stringify([
+        'A configuration file for Docker Compose',
+        'A script that defines how to build a Docker image',
+        'A database schema',
+        'A web application'
+      ]),
+      correctAnswer: 1,
+      explanation: 'A Dockerfile is a text file that contains instructions for building a Docker image.',
+      order: 3
+    }
+  });
+
+  // Docker Lesson 2: Docker Compose
+  await prisma.lesson.upsert({
+    where: { id: 'docker-2' },
+    update: {
+      content: `# Docker Compose
+
+![Docker Compose](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+Docker Compose allows you to define and run multi-container Docker applications with a single configuration file.
+
+## docker-compose.yml
+
+Define your services in a YAML file:
+
+\`\`\`yaml
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - db
+
+  db:
+    image: postgres:14
+    environment:
+      - POSTGRES_DB=myapp
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+\`\`\`
+
+## Running with Compose
+
+\`\`\`bash
+# Start all services
+docker-compose up
+
+# Start in background
+docker-compose up -d
+
+# Stop services
+docker-compose down
+\`\`\`
+
+Docker Compose simplifies multi-container applications!`,
+      order: 2,
+      duration: 35
+    },
+    create: {
+      id: 'docker-2',
+      courseId: 'docker-devops',
+      title: 'Docker Compose',
+      description: 'Learn to use Docker Compose to manage multi-container applications.',
+      content: `# Docker Compose
+
+![Docker Compose](https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop)
+
+Docker Compose allows you to define and run multi-container Docker applications with a single configuration file.
+
+## docker-compose.yml
+
+Define your services in a YAML file:
+
+\`\`\`yaml
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - db
+
+  db:
+    image: postgres:14
+    environment:
+      - POSTGRES_DB=myapp
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+\`\`\`
+
+## Running with Compose
+
+\`\`\`bash
+# Start all services
+docker-compose up
+
+# Start in background
+docker-compose up -d
+
+# Stop services
+docker-compose down
+\`\`\`
+
+Docker Compose simplifies multi-container applications!
+
+---
+
+## 🎯 Practice Problem: Multi-Container Application
+
+Now that you understand Docker Compose, let's orchestrate multiple services!
+
+**Problem:** Create a docker-compose.yml for a web app with a database.
+
+**Requirements:**
+- Create a web service that builds from a Dockerfile
+- Create a database service using PostgreSQL
+- Set up environment variables
+- Configure volumes for database persistence
+- Set up networking between services
+- Use depends_on to ensure database starts first
+
+**Starter Code:**
+\`\`\`yaml
+# Your docker-compose.yml here
+# 1. Define version
+# 2. Create web service
+# 3. Create database service
+# 4. Configure volumes
+# 5. Set up networking
+\`\`\`
+
+**Hints:**
+1. Use version \`'3.8'\` or higher
+2. Use \`build: .\` for web service
+3. Use \`image: postgres:14\` for database
+4. Use \`environment:\` for variables
+5. Use \`volumes:\` for persistence
+6. Use \`depends_on:\` for service order
+
+**Solution:**
+\`\`\`yaml
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://user:password@db:5432/myapp
+    depends_on:
+      - db
+    volumes:
+      - ./src:/app/src
+
+  db:
+    image: postgres:14
+    environment:
+      - POSTGRES_DB=myapp
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  db-data:
+\`\`\`
+
+**Run:**
+\`\`\`bash
+docker-compose up -d
+docker-compose logs -f
+docker-compose down
+\`\`\`
+
+Try orchestrating your multi-container application!`,
+      order: 2,
+      duration: 35
+    }
+  });
+
+  // Questions for docker-2
+  await prisma.question.upsert({
+    where: { id: 'docker-2-q1' },
+    update: {},
+    create: {
+      id: 'docker-2-q1',
+      lessonId: 'docker-2',
+      question: 'What is Docker Compose used for?',
+      options: JSON.stringify([
+        'To build single containers',
+        'To define and run multi-container applications',
+        'To delete containers',
+        'To update Docker images'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Docker Compose is used to define and run multi-container Docker applications using a single configuration file.',
+      order: 1
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'docker-2-q2' },
+    update: {},
+    create: {
+      id: 'docker-2-q2',
+      lessonId: 'docker-2',
+      question: 'What file format does Docker Compose use?',
+      options: JSON.stringify([
+        'JSON',
+        'YAML',
+        'XML',
+        'TOML'
+      ]),
+      correctAnswer: 1,
+      explanation: 'Docker Compose uses YAML (YAML Ain\'t Markup Language) format for its configuration files.',
+      order: 2
+    }
+  });
+
+  await prisma.question.upsert({
+    where: { id: 'docker-2-q3' },
+    update: {},
+    create: {
+      id: 'docker-2-q3',
+      lessonId: 'docker-2',
+      question: 'What command starts all services defined in docker-compose.yml?',
+      options: JSON.stringify([
+        'docker start',
+        'docker-compose up',
+        'docker run',
+        'docker build'
+      ]),
+      correctAnswer: 1,
+      explanation: 'docker-compose up starts all services defined in the docker-compose.yml file.',
+      order: 3
+    }
+  });
+
   // Verify data was created
   const courseCount = await prisma.course.count();
   const lessonCount = await prisma.lesson.count();
